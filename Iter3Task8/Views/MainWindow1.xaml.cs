@@ -20,10 +20,9 @@ namespace Iter3Task8.Views
     /// </summary>
     public partial class MainWindow1 : Window
     {
-        public MainWindow1()
+        public MainWindow1(MainWindowViewModel mainWindowViewModel)
         {
-            MainWindowViewModel mainWindowViewModel = new MainWindowViewModel();
-            DataContext = mainWindowViewModel;
+            this.DataContext = mainWindowViewModel;
             InitializeComponent();
         }
     }

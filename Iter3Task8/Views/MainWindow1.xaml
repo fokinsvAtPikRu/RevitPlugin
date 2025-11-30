@@ -7,7 +7,7 @@
         xmlns:ViewModel="clr-namespace:Iter3Task8.ViewModels"
         d:DataContext="{d:DesignInstance ViewModel:MainWindowViewModel}"
         mc:Ignorable="d"
-        Title="Информация о стене" Height="Auto" Width="300">
+        Title="Информация о стене" Height="470" Width="300">
     <Grid Margin="16">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -30,9 +30,12 @@
             Width="150"
             Content="Выбрать стену"
             Command="{Binding CalculateWallInfo}"/>
-        <Border 
+        <GroupBox 
             Grid.Row="2"
-            CornerRadius="8"
+            Header="Информация о стене"
+            BorderBrush="Black"
+            BorderThickness="1"
+            FontSize="7"
             Padding="16"
             Height="Auto">
             <Grid>
@@ -64,15 +67,18 @@
                     HorizontalAlignment="Left"/>
                 <TextBlock
                     Grid.Row="1" Grid.Column="1"
-                    Text="TypeValue"
+                    Text="{Binding WallInfo.TypeWall}"
                     FontSize="10"
                     Margin="0"
                     HorizontalAlignment="Center"/>
             </Grid>
-        </Border>
-        <Border 
+        </GroupBox>
+        <GroupBox 
             Grid.Row="3"
-            CornerRadius="8"
+            Header="Геометрические параметры"
+            BorderBrush="Black"
+            BorderThickness="1"
+            FontSize="7"
             Padding="16"
             Height="Auto">
             <Grid>
@@ -148,11 +154,15 @@
                      Margin="0 0 8 0"
                      HorizontalAlignment="Center"/>
             </Grid>            
-        </Border>
-        <Border 
+        </GroupBox>
+        <GroupBox 
             Grid.Row="4"
-            CornerRadius="8"
-            Padding="16">
+            Header="Контроль толщины"
+            BorderBrush="Black"
+            BorderThickness="1"
+            FontSize="7"
+            Padding="16"
+            Height="Auto">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -173,6 +183,7 @@
                      Text="{Binding ThicknessLimit}"
                      FontSize="10"
                      Margin="0"
+                     Width="120"
                      HorizontalAlignment="Left"/>
                 <TextBlock
                      Grid.Row="1" Grid.Column="0"
@@ -181,11 +192,7 @@
                      Margin="0"
                      HorizontalAlignment="Left"/>
                 <TextBlock
-                     Grid.Row="1" Grid.Column="1"
-                     Text="StatusValue"
-                     FontSize="10"
-                     Margin="5,0,0,0"
-                     HorizontalAlignment="Left">
+                     Grid.Row="1" Grid.Column="1">
                     <TextBlock.Style>
                         <Style TargetType="TextBlock">
                             <Setter Property="FontSize" Value="10"/>
@@ -204,6 +211,6 @@
                     </TextBlock.Style>
                 </TextBlock>
             </Grid>            
-        </Border>
+        </GroupBox>
     </Grid>
 </Window>

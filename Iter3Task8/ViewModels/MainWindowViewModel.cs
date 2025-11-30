@@ -1,14 +1,27 @@
-﻿using Iter3Task8.Models;
+﻿using Autodesk.Revit.DB;
+using Iter3Task8.Abstraction;
+using Iter3Task8.Models;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
 
 namespace Iter3Task8.ViewModels
 {
-    internal class MainWindowViewModel : INotifyPropertyChanged
-    {
+    public class MainWindowViewModel : INotifyPropertyChanged
+    {        
         public event PropertyChangedEventHandler PropertyChanged;
+
         private WallInfo _wallInfo;
+        private readonly ISelectionWallService _selectionService;
+        private readonly ICalculatorWallInfo _calculatorWallInfo;
+
+        public MainWindowViewModel(ISelectionWallService selection,ICalculatorWallInfo calculatorWallInfo)
+        {
+            CalculateWallInfo = new RelayCommand(OnCalculateWallInfoExecute);
+            _selectionService = selection;
+            _calculatorWallInfo = calculatorWallInfo;
+        }
+
         public WallInfo WallInfo
         {  
             get { return _wallInfo; } 
@@ -18,7 +31,7 @@ namespace Iter3Task8.ViewModels
                 OnPropertyChanged();
             }
         }
-        private double _thicknessLimit;
+        private double _thicknessLimit = 0.4;
         public double ThicknessLimit
         {
             get { return _thicknessLimit; }
@@ -36,16 +49,19 @@ namespace Iter3Task8.ViewModels
         public ICommand CalculateWallInfo { get; }
 
 
-        public MainWindowViewModel()
-        {
-            CalculateWallInfo = new RelayCommand(OnCalculateWallInfoExecute);
-        }
+        
 
         private void OnCalculateWallInfoExecute(object parameter)
-        {
+        {            
+            Wall wall = _selectionService.PickWall();
 
+            if (wall==null) 
+                return;
+            
+            WallInfo = _calculatorWallInfo.GetWallInfo(wall, ThicknessLimit);
         }
 
+        
 
     }
 }
