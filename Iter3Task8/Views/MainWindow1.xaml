@@ -101,7 +101,8 @@
                      HorizontalAlignment="Left"/>
                 <TextBlock
                      Grid.Row="0" Grid.Column="1"
-                     Text="{Binding WallInfo.Length}"
+                     Text="{Binding WallInfo.Length,
+                    StringFormat={}{0:N0} мм}"
                      FontSize="10"
                      Margin="0 0 8 0"
                      HorizontalAlignment="Center"/>
@@ -113,7 +114,8 @@
                      HorizontalAlignment="Left"/>
                 <TextBlock
                      Grid.Row="1" Grid.Column="1"
-                     Text="{Binding WallInfo.Height}"
+                     Text="{Binding WallInfo.Height,
+                    StringFormat={}{0:N0} мм}"
                      FontSize="10"
                      Margin="0 0 8 0"
                      HorizontalAlignment="Center"/>
@@ -125,7 +127,8 @@
                      HorizontalAlignment="Left"/>
                 <TextBlock
                      Grid.Row="2" Grid.Column="1"
-                     Text="{Binding WallInfo.Thickness}"
+                     Text="{Binding WallInfo.Thickness,
+                    StringFormat={}{0:N0} мм}"
                      FontSize="10"
                      Margin="0 0 8 0"
                      HorizontalAlignment="Center"/>
@@ -137,7 +140,8 @@
                      HorizontalAlignment="Left"/>
                 <TextBlock
                      Grid.Row="3" Grid.Column="1"
-                     Text="{Binding WallInfo.Volume}"
+                     Text="{Binding WallInfo.Volume,
+                    StringFormat={}{0:N3} м}"
                      FontSize="10"
                      Margin="0 0 8 0"
                      HorizontalAlignment="Center"/>
@@ -149,7 +153,8 @@
                      HorizontalAlignment="Left"/>
                 <TextBlock
                      Grid.Row="4" Grid.Column="1"
-                     Text="{Binding WallInfo.Area}"
+                     Text="{Binding WallInfo.Area,
+                    StringFormat={}{0:N3} м}"
                      FontSize="10"
                      Margin="0 0 8 0"
                      HorizontalAlignment="Center"/>
@@ -163,6 +168,19 @@
             FontSize="7"
             Padding="16"
             Height="Auto">
+            <GroupBox.Style>
+                <Style TargetType="GroupBox">
+                    <Setter Property="Background" Value="Gray"/>                    
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding WallInfo.IsCorrect}" Value="True">
+                            <Setter Property="Background" Value="Green"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding WallInfo.IsCorrect}" Value="False">
+                            <Setter Property="Background" Value="Red"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </GroupBox.Style>
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>

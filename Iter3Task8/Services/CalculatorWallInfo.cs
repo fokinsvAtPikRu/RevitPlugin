@@ -30,17 +30,17 @@ namespace Iter3Task8.Services
 
         {
             double length = wall.get_Parameter(BuiltInParameter.CURVE_ELEM_LENGTH).AsDouble();
-            return UnitUtils.ConvertFromInternalUnits(length, DisplayUnitType.DUT_METERS);
+            return UnitUtils.ConvertFromInternalUnits(length, DisplayUnitType.DUT_MILLIMETERS);
         }
         private double GetWallHeight(Wall wall)
         {
             double height = wall.get_Parameter(BuiltInParameter.WALL_USER_HEIGHT_PARAM).AsDouble();
-            return UnitUtils.ConvertFromInternalUnits(height, DisplayUnitType.DUT_METERS);
+            return UnitUtils.ConvertFromInternalUnits(height, DisplayUnitType.DUT_MILLIMETERS);
         }
         private double GetWallThikness(Wall wall)
         {
             double thickness = wall.WallType.Width;
-            return UnitUtils.ConvertFromInternalUnits(thickness, DisplayUnitType.DUT_METERS);
+            return UnitUtils.ConvertFromInternalUnits(thickness, DisplayUnitType.DUT_MILLIMETERS);
         }
         private double GetWallVolume(Wall wall)
         {

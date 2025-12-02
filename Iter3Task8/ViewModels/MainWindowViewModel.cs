@@ -31,7 +31,7 @@ namespace Iter3Task8.ViewModels
                 OnPropertyChanged();
             }
         }
-        private double _thicknessLimit = 0.4;
+        private double _thicknessLimit = 400;
         public double ThicknessLimit
         {
             get { return _thicknessLimit; }
