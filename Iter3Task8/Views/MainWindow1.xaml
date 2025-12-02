@@ -208,7 +208,7 @@
                      Text="Статус:"
                      FontSize="10"
                      Margin="0"
-                     HorizontalAlignment="Left"/>
+                     HorizontalAlignment="Left"/>               
                 <TextBlock
                      Grid.Row="1" Grid.Column="1">
                     <TextBlock.Style>
