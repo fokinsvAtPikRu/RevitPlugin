@@ -5,6 +5,8 @@ VisualStudioVersion = 17.12.35707.178
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Iter3Task8", "Iter3Task8\Iter3Task8.csproj", "{EBCC6A2E-751A-4114-A87B-D0EB0A4B59DD}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Iter3Task9", "Iter3Task9\Iter3Task9.csproj", "{574A0186-5C69-46D1-AF9A-004C75646581}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{EBCC6A2E-751A-4114-A87B-D0EB0A4B59DD}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{EBCC6A2E-751A-4114-A87B-D0EB0A4B59DD}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{EBCC6A2E-751A-4114-A87B-D0EB0A4B59DD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{574A0186-5C69-46D1-AF9A-004C75646581}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{574A0186-5C69-46D1-AF9A-004C75646581}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{574A0186-5C69-46D1-AF9A-004C75646581}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{574A0186-5C69-46D1-AF9A-004C75646581}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
